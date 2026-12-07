@@ -84,32 +84,35 @@
 .hv-chips .hv-chip{position:relative}
 .hv-chips + .hv-cta{margin-top:clamp(20px,2.2vw,32px)}
 
-/* ---------- 案B：青いネットワーク（いまの背景）。左に利点、右にイラスト ---------- */
-.hv--b{background:#0B63C9;color:#fff}
-.hv--b .hv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,40,120,.5),rgba(6,40,120,.08) 62%,rgba(6,40,120,0))}
-.hv--b .hv-inner{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
-.hv--b .hv-copy{text-shadow:0 6px 30px rgba(3,18,60,.35)}
-.hv--b .hv-copy em{background:linear-gradient(transparent 64%,rgba(60,205,255,.6) 64%,rgba(60,205,255,.6) 92%,transparent 92%);-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
-.hv--b .hv-band{color:var(--deep)}
-.hv--b .hv-band::before{background:#fff}
-.hv--b .hv-side .hv-feel{left:auto;right:clamp(0px,2vw,40px);top:clamp(36px,5vw,84px)}
-.hv--b .hv-art{margin:0 -8% 0 -6%}
-.hv--b .hv-art img{filter:drop-shadow(0 18px 40px rgba(3,18,60,.35))}
-.hv--b .hv-cta .btn--ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.7)}
-.hv--b .hv-cta .btn--ghost:hover{background:#fff;color:var(--ink)}
+/* ---------- 案B：立体的（アイソメトリック）なイラストを大きく。左に利点、右にイラスト ---------- */
+.hv--iso{background:linear-gradient(180deg,#F5F8FF 0%,#fff 100%)}
+.hv--iso .hv-bg::before{content:"";position:absolute;right:-6%;top:-12%;width:64%;height:124%;background:linear-gradient(160deg,#DDE7FF 0%,#EAF0FF 60%,#F3F6FF 100%);border-radius:46% 54% 38% 62%/52% 44% 56% 48%}
+.hv--iso .hv-bg::after{content:"";position:absolute;left:-8%;bottom:-30%;width:38%;height:70%;background:#EEF3FF;border-radius:50%}
+@keyframes hvBlob{0%,100%{border-radius:46% 54% 38% 62%/52% 44% 56% 48%}50%{border-radius:56% 44% 50% 50%/44% 56% 44% 56%}}
+.top-anim .hv--iso .hv-bg::before{animation:hvBlob 14s ease-in-out infinite}
+.hv--iso .hv-inner{grid-template-columns:minmax(0,47fr) minmax(0,53fr);min-height:clamp(580px,50vw,800px)}
+.hv--iso .hv-side{justify-content:center}
+.hv--iso .hv-side .hv-feel{left:auto;right:clamp(0px,3vw,56px);top:clamp(24px,3vw,48px);color:var(--deep);font-size:clamp(22px,2.6vw,40px)}
+.hv--iso .hv-art{width:min(100%,640px);margin:clamp(96px,9vw,150px) auto clamp(20px,2.4vw,40px)}
+.hv--iso .hv-chip:nth-of-type(1){left:0;bottom:16%}
+.hv--iso .hv-chip:nth-of-type(2){right:0;bottom:8%}
 
-/* ---------- 案C：白と青の斜め。数字で見せる ---------- */
-.hv--c{background:#fff}
-.hv--c .hv-bg::before{content:"";position:absolute;inset:0 0 0 47%;background:linear-gradient(150deg,#4A8DFB 0%,#327AFA 38%,#1B2F9B 100%);clip-path:polygon(19% 0,100% 0,100% 100%,0 100%)}
-.hv--c .hv-bg::after{content:"";position:absolute;inset:0 0 0 42%;background:linear-gradient(150deg,rgba(50,122,250,.16),rgba(50,122,250,0));clip-path:polygon(19% 0,60% 0,41% 100%,0 100%)}
-.hv--c .hv-inner{grid-template-columns:minmax(0,50fr) minmax(0,50fr)}
-.hv--c .hv-main .hv-feel{margin:0 0 clamp(26px,3.4vw,52px);font-size:clamp(22px,2.5vw,38px);color:var(--deep)}
-.hv--c .hv-copy{font-size:clamp(36px,5.5vw,88px)}
-.hv--c .hv-art{margin:0 -10% 0 -4%}
-.hv--c .hv-art img{filter:drop-shadow(0 18px 36px rgba(3,18,60,.3))}
-.hv--c .hv-chip:nth-of-type(1){left:6%;top:16%}
-.hv--c .hv-chip:nth-of-type(2){right:2%;top:27%}
-.hv--c .hv-cta .btn--ghost{border-color:var(--ink)}
+/* ---------- 案C：平らなイラスト（unDraw 風）。文字は中央、イラストは横いっぱい ---------- */
+.hv--flat{background:#fff;--tilt:0deg;--skew:0deg}
+.hv--flat .hv-bg::before{content:"";position:absolute;left:50%;top:6%;width:min(920px,86%);aspect-ratio:1;translate:-50% 0;background:radial-gradient(circle,#EEF4FF 0%,#F4F8FF 55%,rgba(244,248,255,0) 70%)}
+.hv--flat .hv-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(234,243,255,0),#EAF3FF)}
+.hv--flat .hv-inner{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-height:0}
+.hv--flat .hv-main{padding:clamp(44px,5vw,80px) 0 0;display:flex;flex-direction:column;align-items:center}
+.hv--flat .hv-main .hv-feel{margin:0 0 clamp(14px,1.8vw,26px);font-size:clamp(22px,2.4vw,36px);color:var(--deep);transform:rotate(-4deg);transform-origin:50% 100%}
+.hv--flat .hv-feel svg{margin-left:auto;margin-right:auto}
+.hv--flat .hv-copy{font-size:clamp(32px,5.2vw,82px);transform:none;white-space:normal}
+.hv--flat .hv-copy > span{display:block}
+.hv--flat .hv-band{transform:none;margin-top:clamp(18px,2vw,30px)}
+.hv--flat .hv-cta{justify-content:center;width:100%}
+.hv--flat .hv-cta .btn--ghost{border-color:var(--ink)}
+.hv--flat .hv-side{width:100%;max-width:1040px;margin-top:clamp(8px,1.4vw,24px)}
+.hv--flat .hv-art{margin:0 -3%}
+.hv--flat .hv-chip{display:none}
 
 /* ---------- 導入文は少しだけ余白を足す ---------- */
 .top .hv + .lead-sec{padding-top:clamp(64px,7vw,112px)}
@@ -149,21 +152,21 @@
 .test-badge{pointer-events:auto}
 
 @media (max-width:900px){
-  .hv-inner,.hv--b .hv-inner,.hv--c .hv-inner{grid-template-columns:minmax(0,1fr);min-height:0;padding:0 20px}
+  .hv-inner,.hv--iso .hv-inner{grid-template-columns:minmax(0,1fr);min-height:0;padding:0 20px}
   .hv-main{order:1;padding:40px 0 8px}
   .hv-side{order:2;margin-top:8px}
-  .hv-side .hv-feel,.hv--b .hv-side .hv-feel{position:relative;left:auto;right:auto;top:auto;margin:34px 0 6px 2px;font-size:clamp(24px,6.6vw,34px)}
+  .hv-side .hv-feel,.hv--iso .hv-side .hv-feel{position:relative;left:auto;right:auto;top:auto;margin:34px 0 6px 2px;font-size:clamp(24px,6.6vw,34px)}
   .hv-feel small{display:none}
   .hv-copy{font-size:clamp(34px,10.4vw,64px)}
-  .hv--c .hv-copy{font-size:clamp(32px,9.6vw,60px)}
+  .hv--flat .hv-copy{font-size:clamp(30px,8.6vw,56px)}
   .hv-band{font-size:clamp(11px,3.2vw,16px);letter-spacing:.06em;white-space:normal;padding:.6em 1em}
   .hv-cta{gap:10px}
   .hv-cta .btn{flex:1 1 100%;min-height:56px}
-  .hv--a .hv-art,.hv--b .hv-art,.hv--c .hv-art{margin:0 -8%}
-  .hv--c .hv-bg::before{inset:52% 0 0 0;clip-path:polygon(0 16%,100% 0,100% 100%,0 100%)}
-  .hv--c .hv-bg::after{display:none}
-  .hv--c .hv-main .hv-feel{margin-bottom:22px}
+  .hv--a .hv-art,.hv--iso .hv-art{margin:0 -8%}
+  .hv--flat .hv-art{margin:0 -14%}
   .hv-chip{padding:7px 12px 7px 10px}
-  .hv--c .hv-chip:nth-of-type(1){left:2%;top:6%}.hv--c .hv-chip:nth-of-type(2){right:0;top:20%}
+  .hv--iso .hv-chip:nth-of-type(1){left:0;bottom:4%}.hv--iso .hv-chip:nth-of-type(2){right:0;bottom:-2%}
+  .hv--flat .hv-main .hv-feel{font-size:clamp(17px,5vw,26px);margin-top:14px}
+  .hv--iso .hv-art{margin:8px auto 28px;width:92%}
 }
 @media (prefers-reduced-motion:reduce){.hv *,.hv *::before{animation:none !important}}
