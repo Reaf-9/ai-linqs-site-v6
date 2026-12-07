@@ -72,12 +72,14 @@
 .sub .grid-3 > .reveal:nth-child(3),.sub .grid-2 > .reveal:nth-child(3),.sub .plan-cards > .reveal:nth-child(3){transition-delay:.24s}
 
 /* ---------- 会社概要：代表あいさつ・写真の枠 ---------- */
-.greet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
+.greet{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:56px;align-items:start}
 .greet .message{padding:0;border:0 !important;background:none}
 .greet .message p:first-of-type{font-size:22px;font-weight:700;line-height:1.8;padding-left:20px;border-left:3px solid var(--band-kv)}
 .greet .message-sign{justify-content:flex-start}
 .greet .message-sign img{width:120px}
-.greet-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--sky-2)}
+.greet-fig{margin:0}
+.greet-fig figcaption{margin-top:10px;font-size:12px;letter-spacing:.1em;color:var(--text)}
+.greet-photo{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .photo-slot{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#EEF4FC 0 14px,#E4EEFA 14px 28px);border:1px solid var(--sky-2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;letter-spacing:.14em;line-height:2;color:#7F8FAB}
 .photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .photo-row .photo-slot{aspect-ratio:3/2}
@@ -94,7 +96,7 @@
   .band-il{width:min(62vw,300px);right:0;bottom:44px}
   .sub .page-band .band-feel{position:relative;right:auto;top:auto;display:block;margin:0 0 30px !important;font-size:19px}
   .greet{grid-template-columns:minmax(0,1fr);gap:28px}
-  .greet .photo-slot,.greet-photo{max-width:240px}
+  .greet .photo-slot{max-width:240px}
   .photo-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.sub *,.sub *::before,.sub *::after{animation:none !important;transition:none !important}}
