@@ -166,3 +166,9 @@ HTML・CSS・JavaScript を直接編集します（ビルド不要）。本番 a
 | C | `top-c.html` | 平らなベクター（unDraw 風）。文字は中央、イラストは横いっぱい | これなら、うちでも始められる。／右腕AIを、月18万円で。 |
 - 画像：`assets/hero-iso.webp`・`assets/hero-flat.webp`（Codex 生成・透過。元画像は `02_sozai/生成/v7トップ用_Codex生成_線画イラスト/`）
 - 案B・案Cも、ヒーローより下の区画は線画のまま（画風を決めてからそろえる）
+
+## v7.2（2026-12-07）案B・案Cは、ページ全体のイラストもそれぞれの画風に
+- 山本さんの判断：案B（立体）は良い。案Cは単純すぎるので「会社の中が回っている」絵に。ヒーローだけでなく、TOP全体のイラストを各画風に。
+- 案C のヒーロー：`assets/hero-flat2.webp`（受付・事務・打ち合わせ・現場がつながって回っている場面）＋回転する点線の輪＋仕事名の札
+- 区画イラスト：`assets/iso-*.jpg`（案B）・`assets/flat-*.jpg`（案C）各14枚（issue×3／step×3／flow×4／case×3／message）。元画像は `02_sozai/生成/v7.2トップ用_Codex生成_立体とフラット/`
+- Codex を同時に走らせても、ログの `session id` と `~/.codex/generated_images/<session id>/` が対応するので、そこから取り出せば取り違えない

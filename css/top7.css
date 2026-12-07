@@ -112,7 +112,20 @@
 .hv--flat .hv-cta .btn--ghost{border-color:var(--ink)}
 .hv--flat .hv-side{width:100%;max-width:1040px;margin-top:clamp(8px,1.4vw,24px)}
 .hv--flat .hv-art{margin:0 -3%}
-.hv--flat .hv-chip{display:none}
+.hv-chip.ok i::before{left:6.5px;top:3.5px;width:4px;height:8px}
+@keyframes hvSpin{to{rotate:360deg}}
+.hv-orbit{position:absolute;left:50%;top:-4%;width:min(820px,78%);aspect-ratio:1;translate:-50% 0;border:2px dashed rgba(50,122,250,.38);border-radius:50%}
+.hv-orbit::before,.hv-orbit::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--band-kv);box-shadow:0 0 0 6px rgba(50,122,250,.18)}
+.hv-orbit::before{left:50%;top:-9px}.hv-orbit::after{left:8%;top:22%;background:var(--deep)}
+.top-anim .hv-orbit{animation:hvSpin 48s linear infinite}
+.hv--flat{background:linear-gradient(180deg,#E3EEFF 0%,#F4F8FF 46%,#fff 100%)}
+.hv--flat .hv-side{margin-top:clamp(96px,9vw,140px)}
+.hv--flat .hv-chip:nth-of-type(1){left:0;top:-7%}
+.hv--flat .hv-chip:nth-of-type(2){left:21%;top:-13%}
+.hv--flat .hv-chip:nth-of-type(3){left:50%;top:-16%;margin-left:-58px}
+.hv--flat .hv-chip:nth-of-type(4){right:21%;top:-13%}
+.hv--flat .hv-chip:nth-of-type(5){right:0;top:-7%}
+.top-anim .hv-chip:nth-of-type(5){animation-delay:2.7s,3.1s}
 
 /* ---------- 導入文は少しだけ余白を足す ---------- */
 .top .hv + .lead-sec{padding-top:clamp(64px,7vw,112px)}
@@ -129,6 +142,9 @@
 .top-anim .growth-stage.is-in .g-pic{animation:hvBob 5.5s ease-in-out 2s infinite}
 .top-anim .growth-stage.is-in .g-item:nth-child(2) .g-pic{animation-delay:2.8s}
 .top-anim .growth-stage.is-in .g-item:nth-child(3) .g-pic{animation-delay:3.6s}
+
+/* 案B・案Cの絵は、枠の色を合わせる */
+.top-b .pain-card .pic,.top-b .case-card .pic,.top-c .pain-card .pic,.top-c .case-card .pic{background:#fff}
 
 /* ---------- 代表メッセージ：明るい背景に線画のイラスト ---------- */
 .top .msg{background:linear-gradient(165deg,#C9E1FF 0%,#E6F1FF 45%,#F6FAFF 100%);color:var(--ink)}
@@ -167,6 +183,8 @@
   .hv-chip{padding:7px 12px 7px 10px}
   .hv--iso .hv-chip:nth-of-type(1){left:0;bottom:4%}.hv--iso .hv-chip:nth-of-type(2){right:0;bottom:-2%}
   .hv--flat .hv-main .hv-feel{font-size:clamp(17px,5vw,26px);margin-top:14px}
+  .hv--flat .hv-side{margin-top:20px}
+  .hv--flat .hv-chip,.hv-orbit{display:none}
   .hv--iso .hv-art{margin:8px auto 28px;width:92%}
 }
 @media (prefers-reduced-motion:reduce){.hv *,.hv *::before{animation:none !important}}
