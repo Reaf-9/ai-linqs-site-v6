@@ -1,0 +1,99 @@
+/* AI Linqs v7 下層ページ（サービス・料金・実績・会社概要・お問い合わせ・プライバシーポリシー）
+   トップページの決まりに合わせる：直角／青の帯／斜め／線画のイラスト／手書きのひとこと */
+.sub{
+  --band:#2471C6; --band-dark:#1A5BA8; --band-kv:#327AFA; --deep:#1B2F9B; --sky:#EAF3FC; --sky-2:#D5E7FA;
+  --ink:#101C34; --r-s:0px; --r-m:0px; --r-l:0px;
+  --hand:"Zen Kurenaido","Klee One",var(--font);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 18px 44px rgba(36,113,198,.1);
+}
+.sub .btn{border-radius:0;letter-spacing:.08em}
+.sub .logo{font-family:"Inter","Noto Sans JP",sans-serif}
+.sub .site-header{border-bottom-color:transparent;box-shadow:0 1px 0 rgba(16,28,52,.06)}
+.sub .gnav{font-weight:500;letter-spacing:.06em}
+.sub .gnav a:hover,.sub .gnav a.is-active{border-color:var(--band)}
+.sub .badge,.sub .case-tag,.sub .anchor-nav a,.sub .pill-list li{border-radius:0}
+.sub main h3{letter-spacing:.03em}
+.sub .line-fab{border-radius:50%}
+
+/* ---------- ページの冒頭（明るい空・斜めの帯・イラスト・手書き） ---------- */
+.sub .page-band{background:linear-gradient(165deg,#B9D9FF 0%,#DCEBFF 40%,#F3F8FF 78%,#fff 100%);color:var(--ink);isolation:isolate}
+.sub .page-band::before{right:auto;left:0;top:auto;bottom:0;width:100%;height:100%;z-index:-1;background:
+  linear-gradient(#1B2F9B,#1B2F9B) 0 0/100% 100% no-repeat;clip-path:polygon(0 98%,100% 90.5%,100% 92%,0 99.5%)}
+.sub .page-band::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--band-kv);clip-path:polygon(0 92%,100% 82%,100% 87%,0 97%)}
+.sub .page-band .container{padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(88px,9vw,136px);min-height:clamp(300px,27vw,400px)}
+.sub .page-band .crumb{font-size:12px;letter-spacing:.12em;color:var(--text)}
+.sub .page-band h1{position:relative;display:inline-block;margin-top:14px;font-size:clamp(30px,4.4vw,58px);font-weight:900;letter-spacing:.06em;line-height:1.3;color:var(--ink);transform:rotate(-3deg) skewX(-5deg);transform-origin:0 100%}
+.sub .page-band h1::after{content:"";display:block;width:64px;height:4px;background:var(--band-kv);margin-top:14px;transform-origin:left}
+.sub .page-band h1 + p{margin-top:26px;max-width:min(560px,56%);color:var(--ink);font-size:15px;font-weight:500;line-height:2;letter-spacing:.06em}
+.sub .page-band .band-feel{position:absolute;right:clamp(260px,33vw,470px);top:clamp(40px,4.6vw,72px);font-family:var(--hand);font-size:clamp(18px,2vw,30px);line-height:1.5;letter-spacing:.04em;color:var(--deep);transform:rotate(-6deg);white-space:nowrap;margin:0 !important;max-width:none !important}
+.band-il{position:absolute;right:clamp(-10px,1vw,24px);bottom:clamp(56px,6.4vw,96px);width:clamp(260px,33vw,460px);mix-blend-mode:multiply;pointer-events:none}
+.sub .anchor-nav a{background:#fff;border-color:var(--sky-2);color:var(--ink);box-shadow:0 6px 18px rgba(36,113,198,.1)}
+.sub .anchor-nav a:hover{background:var(--ink);color:#fff}
+.sub .anchor-nav{position:relative;z-index:1}
+@keyframes subUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes subWipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes subWrite{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes subFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes subTitle{from{opacity:0;translate:-.4em .2em}to{opacity:1;translate:0 0}}
+.js .sub .page-band h1{animation:subTitle .8s var(--ease) .15s both}
+.js .sub .page-band h1::after{animation:subWipe .8s var(--ease) .6s both}
+.js .sub .page-band h1 + p,.js .sub .anchor-nav{animation:subUp .8s var(--ease) .45s both}
+.js .sub .band-feel{animation:subWrite 1.1s ease-out .9s both}
+.js .sub .band-il{animation:subUp 1.1s var(--ease) .3s both,subFloat 7s ease-in-out 1.6s infinite}
+
+/* ---------- 見出し ---------- */
+.sub .sec-label{color:var(--band);letter-spacing:.16em;font-weight:500}
+.sub .sec-title{font-size:clamp(22px,2.7vw,34px);font-weight:700;letter-spacing:.08em;line-height:1.6;color:var(--deep)}
+.sub .sec-title::after{content:"";display:block;width:44px;height:2px;background:var(--deep);margin-top:16px}
+.sub .section--navy .sec-title{color:#fff}
+.sub .sec-lead{letter-spacing:.06em;line-height:2}
+.sub .svc h2{font-weight:700;letter-spacing:.06em;color:var(--deep)}
+.sub .svc .catch{font-family:var(--hand);font-weight:400;font-size:22px;color:var(--ink);transform:rotate(-2deg);transform-origin:0 100%}
+.sub .svc-no{letter-spacing:.14em}
+
+/* ---------- カード・表・イラスト ---------- */
+.sub .mvv,.sub .plan,.sub .case-row,.sub .message,.sub .faq,.sub .contact-card,.sub .mini,.sub .define{box-shadow:none;border:1px solid var(--sky-2)}
+.sub .mvv{border-top:3px solid var(--band-kv)}
+.sub .plan.is-main{border:2px solid var(--band-kv);box-shadow:0 22px 50px rgba(50,122,250,.18)}
+.sub .mvv h3,.sub .plan h3,.sub .case-row h2,.sub .zero h3,.sub .closing-card h3{font-weight:700}
+.sub .price-strip{border:0;border-left:4px solid var(--band-kv);background:var(--sky)}
+.sub .zero{background:linear-gradient(120deg,#101C34 0%,#1B2F9B 100%)}
+.sub .split img,.sub .case-row img,.sub .step img{border:1px solid var(--sky-2);background:#fff}
+.sub .faq{border-width:1px 0 0;border-top-color:var(--ink)}
+.sub .faq summary{font-weight:500;letter-spacing:.04em}
+.sub .step-num{border-radius:50%;background:var(--band);font-weight:700}
+.sub .case-tag{background:var(--band);padding:3px 14px;font-weight:500}
+.sub .case-metric{border-left:3px solid var(--band);color:var(--band-dark)}
+.js .sub img.reveal,.js .sub .reveal > div > img,.js .sub .step.reveal > img{transition:opacity .9s ease,transform 1.3s var(--ease)}
+.js .sub .reveal{transform:translateY(28px);transition-duration:.9s;transition-timing-function:var(--ease)}
+.js .sub .reveal.is-in{transform:none}
+.sub .grid-3 > .reveal:nth-child(2),.sub .grid-2 > .reveal:nth-child(2),.sub .plan-cards > .reveal:nth-child(2){transition-delay:.12s}
+.sub .grid-3 > .reveal:nth-child(3),.sub .grid-2 > .reveal:nth-child(3),.sub .plan-cards > .reveal:nth-child(3){transition-delay:.24s}
+
+/* ---------- 会社概要：代表あいさつ・写真の枠 ---------- */
+.greet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
+.greet .message{padding:0;border:0 !important;background:none}
+.greet .message p:first-of-type{font-size:22px;font-weight:700;line-height:1.8;padding-left:20px;border-left:3px solid var(--band-kv)}
+.greet .message-sign{justify-content:flex-start}
+.greet .message-sign img{width:120px}
+.photo-slot{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#EEF4FC 0 14px,#E4EEFA 14px 28px);border:1px solid var(--sky-2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;letter-spacing:.14em;line-height:2;color:#7F8FAB}
+.photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.photo-row .photo-slot{aspect-ratio:3/2}
+
+/* ---------- 締め（トップと同じ） ---------- */
+.sub .closing{background:var(--ink)}
+.sub .closing::before{left:0;top:0;width:100%;height:100%;background:linear-gradient(105deg,rgba(36,113,198,.55),rgba(36,113,198,0) 60%);clip-path:polygon(0 0,46% 0,30% 100%,0 100%)}
+.sub .closing h2{font-weight:700;letter-spacing:.08em;line-height:1.6}
+.sub .closing h2 em{color:#9CC8FF}
+
+@media (max-width:900px){
+  .sub .page-band .container{min-height:0;padding-bottom:clamp(170px,46vw,300px)}
+  .sub .page-band h1 + p{max-width:none}
+  .band-il{width:min(62vw,300px);right:0;bottom:44px}
+  .sub .page-band .band-feel{position:relative;right:auto;top:auto;display:block;margin:0 0 30px !important;font-size:19px}
+  .greet{grid-template-columns:minmax(0,1fr);gap:28px}
+  .greet .photo-slot{max-width:240px}
+  .photo-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.sub *,.sub *::before,.sub *::after{animation:none !important;transition:none !important}}
