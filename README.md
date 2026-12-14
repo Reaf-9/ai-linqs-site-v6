@@ -172,3 +172,12 @@ HTML・CSS・JavaScript を直接編集します（ビルド不要）。本番 a
 - 案C のヒーロー：`assets/hero-flat2.webp`（受付・事務・打ち合わせ・現場がつながって回っている場面）＋回転する点線の輪＋仕事名の札
 - 区画イラスト：`assets/iso-*.jpg`（案B）・`assets/flat-*.jpg`（案C）各14枚（issue×3／step×3／flow×4／case×3／message）。元画像は `02_sozai/生成/v7.2トップ用_Codex生成_立体とフラット/`
 - Codex を同時に走らせても、ログの `session id` と `~/.codex/generated_images/<session id>/` が対応するので、そこから取り出せば取り違えない
+
+## v8（2026-12-14）公式キャラクター「LINQ」を反映、案B（立体）を正式採用
+
+- トップ：案B（立体）を `index.html` に。案A（線画）は `top-a.html`、案Cは `top-c.html` に残す。`top-b.html` は `index.html` への転送のみ
+- 公式キャラクター LINQ（双葉リンク型）：支給画像から背景を抜いた `assets/linq-*.webp`（main / front / turn / side / chart / idea / cheer / cube / dash / happy / grow）
+- 右腕AIが出てくる絵は LINQ に差し替え（`hero-linq.webp`、`iso-step-02.jpg`）。下層ページの絵も線画から立体へ（`iso-service-*`、`iso-price`、`iso-contact`）
+- `css/linq.css`：LINEのボタンに乗って動く LINQ、各区画に散りばめる LINQ（`.linq-deco`）
+- 旧版の「大きな右腕」の案は使わない（支給資料の指示）。正式なベクター・色指定・権利確認は別途
+- 素材の原本：`02_sozai/キャラクター_LINQ（…）/`、`02_sozai/生成/v8_LINQ入り_Codex生成_立体イラスト/`
