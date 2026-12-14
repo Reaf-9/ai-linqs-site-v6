@@ -51,3 +51,19 @@
   .lq-faq{--w:60px;top:-30px}
 }
 @media (prefers-reduced-motion:reduce){.linq-deco,.btn--line::after,.line-fab::after{animation:none !important}}
+
+/* ---------- v8.1 直し ---------- */
+/* 締めのカード：QRコード用の枠線・大きさがキャラクターにも当たっていた */
+.closing-card img.linq-deco{width:var(--w);height:auto;margin:0;border:0;border-radius:0}
+.lq-card{--w:76px;left:auto;right:-26px;top:-64px}
+/* 右下の丸いLINEボタン：文字に重ならないよう、円の外（左上）へ */
+.line-fab::after{left:-22px;top:-58px;width:70px;height:94px}
+@media (max-width:600px){.line-fab::after{left:-14px;top:-44px;width:52px;height:70px}}
+@media (max-width:900px){.lq-card{right:-8px;top:-58px;left:auto;--w:64px}}
+/* お問い合わせ：かんたん試算への入口 */
+.calc-cta{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;padding:26px 32px;background:var(--sky,#EAF3FC);border-left:4px solid var(--band-kv,#327AFA)}
+.calc-cta img{width:76px;height:auto;animation:lqBob 4.6s ease-in-out infinite}
+.calc-lbl{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--band,#2471C6)}
+.calc-cta h3{font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--deep,#1B2F9B)}
+.calc-cta p:last-child{margin-top:6px;font-size:14px;line-height:1.9;color:var(--text)}
+@media (max-width:760px){.calc-cta{grid-template-columns:auto minmax(0,1fr);padding:22px 20px}.calc-cta .btn{grid-column:1/-1}}
