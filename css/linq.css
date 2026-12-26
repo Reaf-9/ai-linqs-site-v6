@@ -67,3 +67,47 @@
 .calc-cta h3{font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--deep,#1B2F9B)}
 .calc-cta p:last-child{margin-top:6px;font-size:14px;line-height:1.9;color:var(--text)}
 @media (max-width:760px){.calc-cta{grid-template-columns:auto minmax(0,1fr);padding:22px 20px}.calc-cta .btn{grid-column:1/-1}}
+
+/* ---------- v8.2（12/25 レビュー 第1部） ---------- */
+/* 10：右下の固定LINEボタンを小さく。本文に重ならないよう、角からはみ出す形をやめて丸に */
+.line-fab{right:20px;bottom:20px;width:104px;height:104px;padding:0;gap:4px;font-size:13px;box-shadow:0 10px 24px rgba(16,28,52,.22)}
+.line-fab svg{width:26px;height:26px}
+.line-fab:hover{transform:scale(1.05)}
+.line-fab::after{left:-18px;top:-46px;width:54px;height:72px}
+@media (max-width:600px){
+  .line-fab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:64px;height:64px;padding:0}
+  .line-fab svg{width:30px;height:30px}
+  .line-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .line-fab::after{content:none}
+  .footer{padding-bottom:96px}
+}
+/* 14：スマホで横にはみ出す要素をなくす */
+html{overflow-x:clip}
+@media (max-width:900px){
+  .sub .band-il{right:14px;rotate:0deg;max-width:calc(100% - 28px)}
+  .lq-card{right:6px}
+  .linq-deco{max-width:28vw}
+}
+/* 15：グラフの最新値を、グラフの上に初めから見せる */
+.chart-now{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chart-now li{padding:14px 18px;background:#F3F7FD;border-left:4px solid var(--band,#2471C6)}
+.chart-now li:nth-child(2){border-left-color:var(--navy,#0F1C33)}
+.chart-now .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.chart-now .n{margin-top:2px;font-family:var(--num);font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.2;color:var(--band-dark,#1A5BA8);white-space:nowrap}
+.chart-now li:nth-child(2) .n{color:var(--navy,#0F1C33)}
+.chart-now .n small{font-family:var(--font);font-size:13px;font-weight:700;margin-left:3px}
+.chart-now .f{margin-top:2px;font-size:12px;line-height:1.6;color:var(--text)}
+.chart-hint{display:none}
+@media (max-width:900px){
+  .chart-now{gap:8px}
+  .chart-now li{padding:12px 12px}
+  .chart-hint{display:block;margin-top:12px;font-size:11px;color:var(--mute);text-align:right}
+}
+/* 14：スマホでは、冒頭の絵を文章の下に置く（文章に重ならず、画面からも出ない） */
+@media (max-width:900px){
+  .sub .page-band .container{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:104px}
+  .sub .page-band .container > *{max-width:100%}
+  .sub .band-il{position:relative;right:auto;bottom:auto;order:9;align-self:flex-end;margin:26px 0 0;width:min(78%,320px);padding:8px}
+}
+.chart-now .k span{display:inline-block}
+@media (max-width:600px){.test-badge{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
