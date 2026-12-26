@@ -115,7 +115,8 @@ html{overflow-x:clip}
 /* ---------- v8.3：スマホ実機（iPhone）での見え方の直し ---------- */
 @media (max-width:900px){
   /* iPhoneでは text-wrap:pretty が行の長さをそろえてしまい、右に余白が残る → 端まで使う */
-  p,li,dd,small,figcaption{text-wrap:wrap}
+  /* text-wrap:wrap と書くと「改行しない」指定（white-space:nowrap）まで打ち消すので、整え方だけを戻す */
+  p,li,dd,small,figcaption{text-wrap-style:auto}
   /* 見出しや文章に重なるキャラクターは、見出しの上の行（右寄せ）に置く */
   .linq-deco.lq-sec,.linq-deco.lq-impact,.linq-deco.lq-faq,.linq-deco.lq-pc,.linq-deco.lq-lead{position:relative;display:block;left:auto;right:auto;top:auto;bottom:auto;margin:0 0 6px auto;--w:58px}
   .linq-deco.lq-pc--l{margin:0 auto 6px 0}
@@ -163,3 +164,4 @@ html.bx body{line-break:strict}
 .bx-nw{white-space:nowrap}
 .ib{display:inline-block}
 @media (max-width:400px){.calc-cta{gap:14px 16px;padding:20px 16px}.calc-cta img{width:60px}.calc-cta h3{font-size:17px;letter-spacing:.02em}}
+@media (max-width:600px){.svp .blk--cta .closing-inner{padding:38px 26px}.svp .blk--cta .closing h2{font-size:24px;letter-spacing:.05em}}
