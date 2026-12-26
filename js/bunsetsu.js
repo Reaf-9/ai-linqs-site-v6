@@ -135,6 +135,6 @@ function apply(root){
 try{
   apply(document.body);
   document.documentElement.classList.add('bx');
-}catch(e){}
+}catch(e){if(window.console)console.warn('bunsetsu.js',e)}
 window.__bunsetsu={bounds:bounds,apply:apply};
 })();
