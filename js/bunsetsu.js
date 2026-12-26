@@ -19,7 +19,8 @@ function bounds(s){
   }
   return r;
 }
-var LONG=40,WIDE=16; /* 何字をこえたら「長い段落」とみなすか／1行に何字入れば「広い枠」とみなすか */
+/* 「本文の段落」とみなす要素と字数。画面の幅では判定しない（機種で結果が変わらないように） */
+var LONG=40,BODY={P:1,DD:1,DIV:1,TD:1,BLOCKQUOTE:1};
 var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,PRE:1,CODE:1,svg:1,SVG:1,IFRAME:1};
 var JA=/[\u3040-\u30ff\u4e00-\u9fff]/;
 /* 行頭に来てはいけない字／行末に来てはいけない字の前後では区切らない */
@@ -56,19 +57,14 @@ function apply(root){
     cur.nodes.push({node:n,start:cur.text.length});
     cur.text+=n.nodeValue;
   }
-  /* 長い文章（40字をこえる段落）は、右端まで文字を詰める「ふつうの折り返し」のまま、
+  /* 本文の段落（p・dd・div などで40字をこえるもの）は、右端まで文字を詰める「ふつうの折り返し」のまま、
      最後の数文字だけが次の行に落ちるのを防ぐ。
      短い文（見出し・箇条書き・札・ボタンなど）は、文節の切れ目だけで折り返す。 */
   var PUNC=/[、。，．！？!?」』）)]/g,longBlock=new Map();
   groups.forEach(function(gr){
     gr.end=gr.text.replace(/\s+$/,'').length;
     gr.ja=JA.test(gr.text);
-    var isLong=gr.ja&&gr.text.trim().length>LONG&&!/^H[1-6]$/.test(gr.b.nodeName);
-    if(isLong&&gr.b.nodeType===1){
-      /* 幅のせまい枠（1行16字に満たない）では、長い文でも文節で折り返す */
-      var cs=getComputedStyle(gr.b),cw=parseFloat(cs.width),fs=parseFloat(cs.fontSize);
-      if(cw>0&&fs>0&&cw/fs<WIDE)isLong=false;
-    }
+    var isLong=gr.ja&&BODY[gr.b.nodeName]===1&&gr.text.trim().length>LONG;
     if(isLong||!longBlock.has(gr.b))longBlock.set(gr.b,isLong||!!longBlock.get(gr.b));
   });
   groups.forEach(function(gr){
