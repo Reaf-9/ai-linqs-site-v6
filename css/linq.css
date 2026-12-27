@@ -165,3 +165,29 @@ html.bx body{line-break:strict}
 .ib{display:inline-block}
 @media (max-width:400px){.calc-cta{gap:14px 16px;padding:20px 16px}.calc-cta img{width:60px}.calc-cta h3{font-size:17px;letter-spacing:.02em}}
 @media (max-width:600px){.svp .blk--cta .closing-inner{padding:38px 26px}.svp .blk--cta .closing h2{font-size:24px;letter-spacing:.05em}}
+
+/* ===== v8.8 印・番号は見出しの横に置き、説明はその下へ。番号つきの手順は間隔をそろえる ===== */
+/* チェック印＋見出し＋説明（サービス：期待できる効果／選ばれる理由） */
+.cols li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;align-items:start}
+.cols li h3{margin-top:0;line-height:1.5}
+.cols li p{grid-column:2;margin-top:8px}
+.cols--3 li h3{min-height:0}
+/* 番号（01・02…）＋見出し＋説明（料金：費用の考え方／お問い合わせ：LINE登録でできること） */
+.mvv--num{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-items:baseline}
+.mvv--num .k{font-size:20px;letter-spacing:.04em;line-height:1.6}
+.mvv--num h3{margin-top:0}
+.mvv--num > p:not(.k){grid-column:2}
+/* 「手順 1」＋見出し（サービス：ご相談からの流れ） */
+.step-card h3{margin-top:0}
+.step-card h3 .step-no{display:block;width:max-content;margin-bottom:8px;padding:2px 10px;border-radius:999px;background:var(--kv);color:#fff;font-size:11px;letter-spacing:.08em;line-height:1.6;white-space:nowrap}
+@media (max-width:700px){
+  .step-card h3{position:relative;padding-left:68px}
+  .step-card h3 .step-no{position:absolute;left:0;top:.25em;margin:0}
+}
+/* 番号つきの手順（進め方）：行の高さをそろえて、1・2・3 の間隔を同じにする */
+.v-steps{grid-auto-rows:1fr;row-gap:18px}
+.tiles .v-steps li{min-height:32px;padding-top:4px;padding-bottom:0}
+.v-steps li:not(:last-child)::after{top:34px;bottom:auto;height:calc(100% - 18px)}
+/* 月額料金の補足（現場伴走・保守・機能改善込み）は、数字のすぐ下に小さく */
+.svc-price .price .price-paren{display:inline-block;margin-left:4px}
+@media (max-width:900px){.svc-price .price .price-paren{display:block;margin:2px 0 0;font-size:13px;line-height:1.6}}
