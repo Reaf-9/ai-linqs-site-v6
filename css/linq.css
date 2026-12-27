@@ -186,8 +186,25 @@ html.bx body{line-break:strict}
 }
 /* 番号つきの手順（進め方）：行の高さをそろえて、1・2・3 の間隔を同じにする */
 .v-steps{grid-auto-rows:1fr;row-gap:18px}
-.tiles .v-steps li{min-height:32px;padding-top:4px;padding-bottom:0}
-.v-steps li:not(:last-child)::after{top:34px;bottom:auto;height:calc(100% - 18px)}
+/* 文は番号の丸と上下の中心をそろえる（2行になっても丸は文の真ん中） */
+.tiles .v-steps li{display:flex;align-items:center;min-height:32px;padding-top:0;padding-bottom:0}
+.tiles .v-steps li::before{top:50%;transform:translateY(-50%)}
+.v-steps li:not(:last-child)::after{top:calc(50% + 18px);bottom:auto;height:calc(100% - 18px)}
 /* 月額料金の補足（現場伴走・保守・機能改善込み）は、数字のすぐ下に小さく */
 .svc-price .price .price-paren{display:inline-block;margin-left:4px}
 @media (max-width:900px){.svc-price .price .price-paren{display:block;margin:2px 0 0;font-size:13px;line-height:1.6}}
+
+/* ===== v8.9 料金「初期構築費30万円 → 年間契約で0円」を、矢印つきの図にして大きく見せる ===== */
+.zero .zero-num{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,3vw,26px);padding:26px 20px 24px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);white-space:nowrap;color:#fff;font-size:inherit}
+.zero-num em{display:block;margin-bottom:6px;font-family:var(--font);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.zero-num .zn-from,.zero-num .zn-to{display:block;text-align:center;line-height:1}
+.zero-num .zn-from s{font-family:var(--num);font-size:44px;font-weight:800;color:rgba(255,255,255,.6);text-decoration:none;position:relative;display:inline-block}
+/* 取り消し線は「30万円」全体に1本、斜めに引く（小さい字の下線に見えないように） */
+.zero-num .zn-from s::after{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:4px;border-radius:2px;background:#FF8A8A;transform:rotate(-9deg)}
+.zero-num .zn-from s small{font-size:18px}
+.zero-num .zn-arrow{align-self:center;color:#7FB0FF;line-height:0}
+.zero-num .zn-arrow svg{width:clamp(48px,13vw,64px);height:auto;stroke-width:4}
+.zero-num .zn-to em{color:#BBD6FF}
+.zero .zero-num .zn-zero b{margin-left:0;font-family:var(--num);font-size:clamp(88px,24vw,112px);font-weight:800;line-height:.8;color:#9CC8FF}
+.zero-num .zn-zero small{margin-left:4px;font-size:26px;font-weight:700;color:#9CC8FF}
+@media (max-width:900px){.zero .zero-num{width:100%;box-sizing:border-box}}
